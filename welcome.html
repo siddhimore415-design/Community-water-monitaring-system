@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Water Monitoring System</title>
+
+<style>
+:root{
+  --bg:#f1f5f9;
+  --text:#0f172a;
+  --nav:rgba(0, 0, 0, 0.5);
+   background-color: trasparent;
+}
+.dark{
+  --bg:#0f172a;
+  --text:#f8fafc;
+  --nav:#78797c;
+}
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.4s;
+}
+
+/* Navbar */
+nav{
+  background:var(--nav);
+  color:white;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h2{margin:0;
+color: #0f172a;
+font-size: 28px;
+font-weight: bold;}
+nav button{
+  margin-left:10px;
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* HERO IMAGE SECTION */
+.hero{
+  height: calc(100vh - 70px); /* navbar khalchi full height */
+  background-image: url("img.jpeg");
+  background-size: cover;
+  background-position: center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+/* dark overlay for readability */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  animation:fadeIn 1.2s;
+}
+
+.hero h2{
+  font-size:42px;
+  margin-bottom:10px;
+}
+.hero p{
+  font-size:20px;
+}
+
+/* About Section */
+#about{
+  padding:60px;
+  text-align:center;
+  display:none;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>💧 Water Monitoring System</h2>
+  <div>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showAbout()">About</button>
+     <button onclick="goLogin()">Login</button>
+    <button onclick="toggleTheme()">🌙 Theme</button>
+  </div>
+</nav>
+
+<!-- IMAGE FULL SECTION -->
+<div id="home" class="hero">
+  <div class="hero-content">
+    <h2>Smart Water Monitoring</h2>
+    <p>Monitor • Save • Analyze Water Efficiently</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <h2>About This Project</h2>
+  <p>
+    This Water Monitoring System helps to monitor tank water,
+    rainfall, and water usage in real time.
+  </p>
+  <p>
+    It reduces water wastage by showing remaining capacity,
+    overflow alerts, and usage analysis.
+  </p>
+  <p>
+    The system can be integrated with IoT devices like Arduino
+    and sensors for live monitoring.
+  </p>
+</div>
+
+<script>
+
+    function goLogin(){
+  window.location.href = "login.html";
+    }
+function showAbout(){
+  document.getElementById("home").style.display="none";
+  document.getElementById("about").style.display="block";
+}
+function showHome(){
+  document.getElementById("about").style.display="none";
+  document.getElementById("home").style.display="flex";
+}
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

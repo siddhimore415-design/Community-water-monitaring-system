@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Rainwater Harvesting Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<header>
+  <h1>Community Rainwater Harvesting Monitoring System</h1>
+ 
+</header>
+
+<div class="input-box">
+  <label>Enter Water Level (%)</label>
+  <input type="number" id="levelInput" min="0" max="100">
+  <button onclick="calculate()">Submit</button>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3>Water Level</h3>
+    <h2><span id="waterLevel">0</span>%</h2>
+    <div class="bar">
+      <div class="fill" id="fillBar"></div>
+    </div>
+  </div>
+
+ <div class="card">
+  <h3>Tank Capacity</h3>
+  <h2>10,000 L</h2>
+  <p>Community Storage Tank</p>
+   <div class="bar">
+   <div class="fill" id="fillBar2"></div>
+ </div>
+ </div>
+
+
+ <div class="card">
+  <h3>Remaining Capacity</h3>
+  <h2><span id="remaining">0</span> L</h2>
+  <p>Available Storage</p>
+   <div class="bar">
+   <div class="fill" id="fillBar3"></div>
+ </div>
+</div>
+
+ 
+
+  <div class="card">
+    <h3>Today's Rainfall</h3>
+    <h2><span id="rainfall">0</span> mm</h2>
+    <p>Measured by Sensor</p>
+     <div class="bar">
+   <div class="fill" id="fillBar4"></div>
+ </div>
+  </div>
+
+  <div class="card">
+    <h3>Water Usage</h3>
+    <h2><span id="usage">0</span> L</h2>
+    <p>Daily Consumption</p>
+     <div class="bar">
+   <div class="fill" id="fillBar5"></div>
+ </div>
+  </div>
+</div>
+
+<div id="alertBox"></div>
+
+<button class="tips-btn" onclick="goToTips()">
+  💧 Water Saving Tips
+</button>
+<button class="side-btn graph-btn" onclick="openGraph()">
+  📊 View pie-Chart
+</button>
+<button class="report-btn" onclick="downloadPDF()">
+  ⬇️ Report
+</button>
+<button class="logout-btn" onclick="logout()">
+  🚪 Logout
+</button>
+
+<div id="reportContent" style="display:none; padding:20px; font-family: Arial;">
+  
+  <h2 style="text-align:center;">
+    Community Rainwater Harvesting Report
+  </h2>
+
+  <hr>
+
+  <p><b>Date:</b> <span id="rDate"></span></p>
+
+  <table border="1" width="100%" cellspacing="0" cellpadding="10">
+    <tr style="background:#f1f5f9;">
+      <th align="left">Parameter</th>
+      <th align="left">Value</th>
+    </tr>
+
+    <tr>
+      <td>Tank Capacity</td>
+      <td>10,000 L</td>
+    </tr>
+
+    <tr>
+      <td>Water Level</td>
+      <td><span id="rLevel"></span> %</td>
+    </tr>
+
+    <tr>
+      <td>Remaining Capacity</td>
+      <td><span id="rRemaining"></span> L</td>
+    </tr>
+
+    <tr>
+      <td>Water Usage</td>
+      <td><span id="rUsage"></span> L</td>
+    </tr>
+
+    <tr>
+      <td>Today's Rainfall</td>
+      <td><span id="rRain"></span> mm</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:20px; font-size:12px; text-align:center;">
+    © 2026 Community Water Management System
+  </p>
+</div>
+
+
+
+
+
+<footer>
+  © 2026 Community Water Management System
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
